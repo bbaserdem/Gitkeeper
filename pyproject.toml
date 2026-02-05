@@ -1,0 +1,64 @@
+[project]
+name = "gitkeeper"
+version = "0.1.0"
+description = "Organizer software for git repos"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "pydantic>=2.6.0",
+    "pathspec>=0.12.1",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+gitkeeper = "gitkeeper.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "ruff>=0.2.0",
+    "ty",
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+]
+
+[tool.uv.sources]
+pytorch-learning = { workspace = true }
+pyro-learning = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "F401",  # unused imports (useful during development)
+]
+
+[tool.ruff.format]
+skip-magic-trailing-comma = false
+
+[tool.ty]
+src = ["src"]
+python-version = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["/tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-v --tb=short"
