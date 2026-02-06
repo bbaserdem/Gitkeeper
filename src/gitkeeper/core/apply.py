@@ -107,10 +107,17 @@ def apply_from_db(root: Path, db_path: Path) -> None:
             if branch in branches:
                 upstream_remote = branches[branch]["upstream_remote"]
             wt_path.parent.mkdir(parents=True, exist_ok=True)
-            if upstream_remote and not branch_exists(repo_path, branch):
-                worktree_add(repo_path, wt_path, branch, upstream_remote)
-            else:
+            if branch_exists(repo_path, branch):
                 worktree_add(repo_path, wt_path, branch, None)
+                continue
+            if not upstream_remote:
+                logger.warning(
+                    "Skipping worktree %s: branch %s has no upstream and does not exist",
+                    wt_path,
+                    branch,
+                )
+                continue
+            worktree_add(repo_path, wt_path, branch, upstream_remote)
 
         try:
             current_worktrees = get_worktrees(repo_path)

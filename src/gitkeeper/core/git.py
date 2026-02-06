@@ -87,7 +87,7 @@ def get_remotes(path: Path) -> Dict[str, Dict[str, Optional[str]]]:
 def get_branch_upstreams(path: Path) -> Dict[str, Tuple[Optional[str], Optional[str]]]:
     upstreams: Dict[str, Tuple[Optional[str], Optional[str]]] = {}
     try:
-        output = _run_git(["config", "--get-regexp", r"^branch\\..*\\.remote"], cwd=path)
+        output = _run_git(["config", "--get-regexp", r"^branch\..*\.remote"], cwd=path)
     except subprocess.CalledProcessError:
         return upstreams
 

@@ -59,6 +59,6 @@ src = ["src"]
 python-version = "3.12"
 
 [tool.pytest.ini_options]
-testpaths = ["/tests"]
+testpaths = ["tests"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-v --tb=short"
